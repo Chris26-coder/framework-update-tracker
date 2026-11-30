@@ -23,6 +23,8 @@ logger = logging.getLogger(__name__)
 
 CPRT_API_BASE = "https://csrc.nist.gov/extensions/nudp/services/json/nudp"
 
+_METADATA_CACHE: dict[str, Any] | None = None
+
 CPRT_VERSION_MAP: dict[str, str] = {
     "csf_2_0": "CSF_2_0_0",
     "sp_800_171_3_0_0": "SP_800_171_3_0_0",
@@ -42,11 +44,14 @@ def fetch_cprt_framework(cprt_id: str) -> tuple[bytes, dict[str, Any]]:
     """
     version_id = CPRT_VERSION_MAP.get(cprt_id, cprt_id)
 
-    # 1. Fetch metadata to discover all element types for this version
-    meta_url = f"{CPRT_API_BASE}/framework/metadata"
-    logger.info("Fetching CPRT framework metadata from %s", meta_url)
-    meta_resp = request_with_retry("GET", meta_url, headers={"Accept": "application/json"})
-    meta_data = meta_resp.json()
+    # 1. Fetch metadata to discover all element types for this version (cached per process)
+    global _METADATA_CACHE
+    if _METADATA_CACHE is None:
+        meta_url = f"{CPRT_API_BASE}/framework/metadata"
+        logger.info("Fetching CPRT framework metadata from %s", meta_url)
+        meta_resp = request_with_retry("GET", meta_url, headers={"Accept": "application/json"})
+        _METADATA_CACHE = meta_resp.json()
+    meta_data = _METADATA_CACHE
 
     frameworks = meta_data.get("cprt", {}).get("frameworks", [])
     target_version = None

@@ -134,10 +134,16 @@ def process_framework(framework: dict[str, Any]) -> str:
         content_hash = compute_hash(controls)
         logger.info("[%s] Content hash: %s\u2026", slug, content_hash[:16])
 
-        # 5. Compare with latest stored version
+        # 5. Compare with latest (or any existing) stored version
         latest_version = db.get_latest_version(fw_id)
+        existing_version = None
+        if latest_version:
+            if latest_version["content_hash"] == content_hash:
+                existing_version = latest_version
+            else:
+                existing_version = db.get_version_by_hash(fw_id, content_hash)
 
-        if latest_version and latest_version["content_hash"] == content_hash:
+        if existing_version:
             duration_ms = int((time.time() - start_time) * 1000)
             logger.info("[%s] No change detected. Done in %dms.", slug, duration_ms)
             db.finish_run(

@@ -94,6 +94,20 @@ def get_latest_version(framework_id: str) -> dict[str, Any] | None:
     return resp.data[0] if resp.data else None
 
 
+def get_version_by_hash(framework_id: str, content_hash: str) -> dict[str, Any] | None:
+    """Return an existing version row matching (framework_id, content_hash), or None."""
+    resp = (
+        _get_client()
+        .table("framework_versions")
+        .select("*")
+        .eq("framework_id", framework_id)
+        .eq("content_hash", content_hash)
+        .limit(1)
+        .execute()
+    )
+    return resp.data[0] if resp.data else None
+
+
 def insert_version(
     framework_id: str,
     version_label: str,
