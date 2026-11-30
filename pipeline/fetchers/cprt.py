@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import logging
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 
@@ -79,7 +80,7 @@ def fetch_cprt_framework(cprt_id: str) -> tuple[bytes, dict[str, Any]]:
     all_elements: list[dict[str, Any]] = []
 
     for t_id in element_types:
-        url = f"{CPRT_API_BASE}/framework/version/{version_id}/type/{t_id}/elements"
+        url = f"{CPRT_API_BASE}/framework/version/{quote(version_id, safe='')}/type/{quote(t_id, safe='')}/elements"
         try:
             r = request_with_retry("GET", url, headers={"Accept": "application/json"})
             resp_data = r.json()

@@ -177,10 +177,14 @@ def parse_webpage(raw: bytes | str) -> list[dict[str, Any]]:
     html_text = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw
 
     if "LLM01" in html_text or "Prompt Injection" in html_text:
-        return parse_owasp_llm(html_text)
+        parsed = parse_owasp_llm(html_text)
+        if parsed:
+            return parsed
 
     if "CIS Control" in html_text:
-        return parse_cis_controls(html_text)
+        parsed = parse_cis_controls(html_text)
+        if parsed:
+            return parsed
 
     # Generic page fallback
     soup = BeautifulSoup(html_text, "html.parser")

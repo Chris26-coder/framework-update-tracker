@@ -73,8 +73,8 @@ def parse_stix_bundle(raw_content: bytes | str) -> list[dict[str, Any]]:
 
 
 def _get_attack_id(obj: dict[str, Any]) -> str | None:
-    """Extract the ATT&CK technique ID from external references."""
+    """Extract the ATT&CK or CAPEC technique ID from external references."""
     for ref in obj.get("external_references", []):
-        if ref.get("source_name") == "mitre-attack":
+        if ref.get("source_name") in ("mitre-attack", "mitre-mobile-attack", "mitre-ics-attack", "capec"):
             return ref.get("external_id")
     return None

@@ -26,10 +26,40 @@ export const FrameworkLogo: React.FC<FrameworkLogoProps> = ({ slug = '', name = 
     iconType = 'owasp';
   } else if (s.includes('cis') || n.includes('cis')) {
     bg = '#0284C7';
-    text = 'cis';
+    text = 'CIS';
   } else if (s.includes('iso') || n.includes('iso')) {
     bg = '#0369A1';
     text = 'ISO';
+  } else if (s.includes('pci')) {
+    bg = '#047857';
+    text = 'PCI';
+  } else if (s.includes('soc')) {
+    bg = '#0F766E';
+    text = 'SOC2';
+  } else if (s.includes('csa')) {
+    bg = '#0EA5E9';
+    text = 'CSA';
+  } else if (s.includes('fedramp')) {
+    bg = '#1E40AF';
+    text = 'FED';
+  } else if (s.includes('slsa') || s.includes('sscrm')) {
+    bg = '#7C3AED';
+    text = 'SLSA';
+  } else if (s.includes('eu-') || s.includes('gdpr')) {
+    bg = '#1D4ED8';
+    text = 'EU';
+  } else if (s.includes('hipaa')) {
+    bg = '#059669';
+    text = 'HIPAA';
+  } else if (s.includes('cmmc') || s.includes('disa')) {
+    bg = '#334155';
+    text = 'DoD';
+  } else if (s.includes('nerc') || s.includes('doe')) {
+    bg = '#D97706';
+    text = 'GRID';
+  } else if (s.includes('cobit') || s.includes('scf') || s.includes('hitrust') || s.includes('fair') || s.includes('isf') || s.includes('sesip')) {
+    bg = '#6D28D9';
+    text = s.includes('scf') ? 'SCF' : s.includes('cobit') ? 'COBIT' : s.includes('hitrust') ? 'HITR' : 'GRC';
   }
 
   const style: React.CSSProperties = {

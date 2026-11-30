@@ -62,7 +62,13 @@ def normalize_control(control: dict) -> dict:
 
 
 def normalize_controls(controls: list[dict]) -> list[dict]:
-    """Normalise and sort a list of controls by ``control_id``."""
-    normalised = [normalize_control(c) for c in controls]
+    """Normalise, deduplicate, and sort a list of controls by ``control_id``."""
+    deduped: dict[str, dict] = {}
+    for c in controls:
+        norm = normalize_control(c)
+        cid = norm["control_id"]
+        if cid:
+            deduped[cid] = norm
+    normalised = list(deduped.values())
     normalised.sort(key=lambda c: c["control_id"])
     return normalised

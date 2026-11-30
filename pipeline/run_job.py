@@ -29,6 +29,7 @@ from .fetchers import web as web_fetcher
 from .parsers import asvs as asvs_parser
 from .parsers import atlas as atlas_parser
 from .parsers import cprt as cprt_parser
+from .parsers import markdown as markdown_parser
 from .parsers import oscal as oscal_parser
 from .parsers import stix as stix_parser
 from .parsers import web as web_parser
@@ -51,6 +52,7 @@ PARSERS: dict[str, Any] = {
     "webpage": web_parser.parse_webpage,
     "owasp_llm": web_parser.parse_owasp_llm,
     "cis_controls": web_parser.parse_cis_controls,
+    "markdown": markdown_parser.parse_markdown,
 }
 
 
@@ -86,7 +88,7 @@ def fetch_content(framework: dict[str, Any]) -> tuple[bytes, dict[str, Any]]:
         cprt_id = config.get("cprt_id")
         return cprt_fetcher.fetch_cprt_framework(cprt_id)
 
-    if source_type == "web_page":
+    if source_type in ("web_page", "announcement"):
         url = config["url"]
         headers = config.get("headers")
         return web_fetcher.fetch_web_page(url, headers=headers)

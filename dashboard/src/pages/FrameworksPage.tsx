@@ -76,6 +76,9 @@ export const FrameworksPage: React.FC<FrameworksPageProps> = ({
       if (categoryFilter === 'mitre' && !lower.includes('mitre')) matchesCategory = false;
       if (categoryFilter === 'owasp' && !lower.includes('owasp')) matchesCategory = false;
       if (categoryFilter === 'cis' && !lower.includes('cis')) matchesCategory = false;
+      if (categoryFilter === 'iso' && !lower.includes('iso')) matchesCategory = false;
+      if (categoryFilter === 'gov' && !/(fedramp|cmmc|disa|nerc|doe|hipaa|gdpr|eu-)/.test(lower)) matchesCategory = false;
+      if (categoryFilter === 'grc' && !/(pci|soc|csa|scf|cobit|hitrust|openfair|isf|slsa|sscrm|sesip)/.test(lower)) matchesCategory = false;
     }
     return matchesSearch && matchesTier && matchesCategory;
   });
@@ -212,6 +215,9 @@ export const FrameworksPage: React.FC<FrameworksPageProps> = ({
             <option value="mitre">MITRE ({frameworks.filter(f => f.name.toLowerCase().includes('mitre') || f.slug.includes('mitre')).length})</option>
             <option value="owasp">OWASP ({frameworks.filter(f => f.name.toLowerCase().includes('owasp') || f.slug.includes('owasp')).length})</option>
             <option value="cis">CIS ({frameworks.filter(f => f.name.toLowerCase().includes('cis') || f.slug.includes('cis')).length})</option>
+            <option value="iso">ISO ({frameworks.filter(f => f.name.toLowerCase().includes('iso') || f.slug.includes('iso')).length})</option>
+            <option value="gov">Gov & Regulatory ({frameworks.filter(f => /(fedramp|cmmc|disa|nerc|doe|hipaa|gdpr|eu-)/.test(f.slug)).length})</option>
+            <option value="grc">Industry & GRC ({frameworks.filter(f => /(pci|soc|csa|scf|cobit|hitrust|openfair|isf|slsa|sscrm|sesip)/.test(f.slug)).length})</option>
           </select>
 
           {/* Search Input */}

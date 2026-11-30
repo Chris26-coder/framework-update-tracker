@@ -111,3 +111,446 @@ frameworks:
     source_url: https://www.cisecurity.org/controls/cis-controls-list/
     check_config:
       url: https://www.cisecurity.org/controls/cis-controls-list/
+
+  # ── Additional Tier 1: NIST CPRT API Frameworks ──
+
+  - slug: nist-sp-800-218-ssdf
+    name: "NIST SP 800-218 (SSDF v1.1)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SP_800_218_1_1_0
+
+  - slug: nist-sp-800-161-r1
+    name: "NIST SP 800-161 Rev 1 (C-SCRM)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SP_800_161_1_0_0
+
+  - slug: nist-sp-800-82-r2
+    name: "NIST SP 800-82 Rev 2 (OT/ICS)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SP_800_82_2_0_0
+
+  - slug: nist-sp-800-37-r2
+    name: "NIST SP 800-37 Rev 2 (RMF)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SP_800_37_2_0_0
+
+  - slug: nist-nice-framework
+    name: "NIST NICE Framework (SP 800-181)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SP_800_181_1_0_0
+
+  - slug: nistir-8374
+    name: "NISTIR 8374 (Ransomware Risk Management)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: NISTIR_8374
+
+  - slug: nistir-8425-iot
+    name: "NISTIR 8425 (IoT Core Baseline)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: NISTIR_8425_1_0_0
+
+  - slug: nist-sp-800-81-r3
+    name: "NIST SP 800-81 Rev 3 (Secure DNS)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SP_800_81_r3_Revision_3
+
+  - slug: nist-sp-800-221a
+    name: "NIST SP 800-221A (ICT Risk Outcomes)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SP_800_221A_0_1_0
+
+  - slug: nistir-8286
+    name: "NISTIR 8286 (Cybersecurity & ERM)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: NISTIR_8286_1_0_0
+
+  - slug: owasp-aisvs
+    name: "OWASP AISVS v1.01 (AI Security Verification)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: AISVS_1_0
+
+  - slug: scf-controls
+    name: "Secure Controls Framework (SCF)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SCFv2023.2
+
+  - slug: cobit-2019
+    name: "COBIT 2019"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: "COBIT_2019 "
+
+  - slug: hitrust-csf
+    name: "HITRUST CSF v9.6"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: HITRUST_CSF_9_6_0
+
+  - slug: nerc-cip
+    name: "NERC CIP Reliability Standards"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: NERC_CIP_2_1
+
+  - slug: doe-c2m2
+    name: "DOE C2M2 v2.1"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: DOE_C2M2_2_1_0
+
+  - slug: p-sscrm-2
+    name: "P-SSCRM 2.0 (Software Supply Chain)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: P-SSCRM_2_0
+
+  - slug: disa-stig-srg
+    name: "DISA STIG - General Purpose OS SRG"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SRG_GPOS_2_4_0
+
+  - slug: disa-cci
+    name: "DISA Control Correlation Identifier (CCI)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: CCI_5_0_0
+
+  - slug: openfair
+    name: "OpenFAIR Risk Analysis & Taxonomy"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: C13G
+
+  - slug: isf-sogp
+    name: "ISF Standard of Good Practice"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: ISF_GP_IS_2018
+
+  - slug: sesip-iot
+    name: "SESIP v1.0 (IoT Platform Security)"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: SESIP
+
+  # ── Additional Tier 1: GitHub Structured Sources (MITRE & OWASP) ──
+
+  - slug: mitre-attack-mobile
+    name: "MITRE ATT&CK for Mobile"
+    tier: 1
+    source_type: github_repo
+    parser_key: stix
+    source_url: https://github.com/mitre/cti
+    check_config:
+      repo: mitre/cti
+      branch: master
+      path: mobile-attack/mobile-attack.json
+
+  - slug: mitre-attack-ics
+    name: "MITRE ATT&CK for ICS"
+    tier: 1
+    source_type: github_repo
+    parser_key: stix
+    source_url: https://github.com/mitre/cti
+    check_config:
+      repo: mitre/cti
+      branch: master
+      path: ics-attack/ics-attack.json
+
+  - slug: mitre-capec
+    name: "MITRE CAPEC"
+    tier: 1
+    source_type: github_repo
+    parser_key: stix
+    source_url: https://github.com/mitre/cti
+    check_config:
+      repo: mitre/cti
+      branch: master
+      path: capec/2.1/stix-capec.json
+
+  - slug: owasp-api-top-10
+    name: "OWASP API Security Top 10"
+    tier: 1
+    source_type: github_repo
+    parser_key: markdown
+    source_url: https://github.com/OWASP/API-Security
+    check_config:
+      repo: OWASP/API-Security
+      branch: master
+      path: editions/2023/en/0x11-t10.md
+
+  - slug: owasp-masvs
+    name: "OWASP MASVS"
+    tier: 1
+    source_type: github_repo
+    parser_key: markdown
+    source_url: https://github.com/OWASP/owasp-masvs
+    check_config:
+      repo: OWASP/owasp-masvs
+      branch: master
+      path: README.md
+
+  - slug: owasp-samm
+    name: "OWASP SAMM"
+    tier: 1
+    source_type: github_repo
+    parser_key: markdown
+    source_url: https://github.com/owaspsamm/core
+    check_config:
+      repo: owaspsamm/core
+      branch: main
+      path: README.md
+
+  # ── Additional Tier 2: Official Web & Open Standards ──
+
+  - slug: mitre-d3fend
+    name: "MITRE D3FEND"
+    tier: 2
+    source_type: web_page
+    parser_key: webpage
+    source_url: https://d3fend.mitre.org/
+    check_config:
+      url: https://d3fend.mitre.org/api/version.json
+
+  - slug: mitre-cwe
+    name: "MITRE CWE"
+    tier: 2
+    source_type: web_page
+    parser_key: webpage
+    source_url: https://cwe.mitre.org/
+    check_config:
+      url: https://cwe.mitre.org/
+
+  - slug: owasp-top-10
+    name: "OWASP Top 10 (Web Applications)"
+    tier: 2
+    source_type: web_page
+    parser_key: webpage
+    source_url: https://owasp.org/www-project-top-ten/
+    check_config:
+      url: https://owasp.org/www-project-top-ten/
+
+  - slug: owasp-cicd-top10
+    name: "OWASP Top 10 CI/CD Security Risks"
+    tier: 2
+    source_type: web_page
+    parser_key: webpage
+    source_url: https://owasp.org/www-project-top-10-ci-cd-security-risks/
+    check_config:
+      url: https://owasp.org/www-project-top-10-ci-cd-security-risks/
+
+  - slug: owasp-k8s-top10
+    name: "OWASP Kubernetes Top 10"
+    tier: 2
+    source_type: web_page
+    parser_key: webpage
+    source_url: https://owasp.org/www-project-kubernetes-top-ten/
+    check_config:
+      url: https://owasp.org/www-project-kubernetes-top-ten/
+
+  - slug: csa-ccm
+    name: "CSA Cloud Controls Matrix (CCM v4)"
+    tier: 2
+    source_type: web_page
+    parser_key: webpage
+    source_url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+    check_config:
+      url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+
+  - slug: fedramp-baselines
+    name: "FedRAMP Security Baselines"
+    tier: 2
+    source_type: web_page
+    parser_key: webpage
+    source_url: https://www.fedramp.gov/
+    check_config:
+      url: https://www.fedramp.gov/
+
+  - slug: slsa-framework
+    name: "SLSA (Supply-chain Levels for Software Artifacts)"
+    tier: 2
+    source_type: web_page
+    parser_key: webpage
+    source_url: https://slsa.dev/spec/v1.0/levels
+    check_config:
+      url: https://slsa.dev/spec/v1.0/levels
+
+  # ── Additional Tier 3: Regulatory, ISO & Gated Announcements ──
+
+  - slug: iso-27001
+    name: "ISO/IEC 27001:2022"
+    tier: 1
+    source_type: cprt_api
+    parser_key: cprt
+    source_url: https://csrc.nist.gov/projects/cprt
+    check_config:
+      cprt_id: ISO_27001
+
+  - slug: iso-27002
+    name: "ISO/IEC 27002:2022"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://www.isms.online/iso-27002/
+    check_config:
+      url: https://www.isms.online/iso-27002/
+
+  - slug: iso-27701
+    name: "ISO/IEC 27701 (Privacy)"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://www.isms.online/iso-27701/
+    check_config:
+      url: https://www.isms.online/iso-27701/
+
+  - slug: iso-42001
+    name: "ISO/IEC 42001 (AI Management)"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://www.isms.online/iso-42001/
+    check_config:
+      url: https://www.isms.online/iso-42001/
+
+  - slug: pci-dss
+    name: "PCI DSS v4.0.1"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://www.pcisecuritystandards.org/standards/pci-dss/
+    check_config:
+      url: https://www.pcisecuritystandards.org/standards/pci-dss/
+
+  - slug: soc-2
+    name: "SOC 2 (AICPA Trust Services Criteria)"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2
+    check_config:
+      url: https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2
+
+  - slug: cmmc-2-0
+    name: "CMMC 2.0 (DoD Cybersecurity)"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://www.ecfr.gov/current/title-32/part-170
+    check_config:
+      url: https://www.ecfr.gov/api/versioner/v1/versions/title-32.json?part=170
+
+  - slug: hipaa-security
+    name: "HIPAA Security Rule"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://www.ecfr.gov/current/title-45/part-164
+    check_config:
+      url: https://www.ecfr.gov/api/versioner/v1/versions/title-45.json?part=164
+
+  - slug: gdpr
+    name: "GDPR (EU Data Protection)"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://gdpr-info.eu/
+    check_config:
+      url: https://gdpr-info.eu/
+
+  - slug: eu-ai-act
+    name: "EU AI Act"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://artificialintelligenceact.eu/
+    check_config:
+      url: https://artificialintelligenceact.eu/
+
+  - slug: eu-nis2-dora
+    name: "EU NIS2 & DORA Directives"
+    tier: 3
+    source_type: announcement
+    parser_key: webpage
+    source_url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
+    check_config:
+      url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
