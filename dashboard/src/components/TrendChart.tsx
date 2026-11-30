@@ -22,7 +22,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({
     if (propChanges.length > 0) {
       setInternalChanges(propChanges);
     } else {
-      getChanges(undefined, undefined, 100)
+      getChanges(undefined, undefined, 1000)
         .then((data) => {
           if (data && data.length > 0) {
             setInternalChanges(data);

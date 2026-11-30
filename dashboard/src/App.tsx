@@ -83,7 +83,7 @@ export function App() {
       const results = await Promise.allSettled([
         getFrameworkOverview(),
         getLatestRun(),
-        getChanges(undefined, undefined, 100),
+        getChanges(undefined, undefined, 1000),
         getFetchRuns(50),
       ]);
 

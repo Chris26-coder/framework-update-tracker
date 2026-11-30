@@ -50,7 +50,7 @@ export const ChangeLogPage: React.FC<ChangeLogPageProps> = ({
   const loadData = async () => {
     setLoading(true);
     try {
-      const data = await getChanges(undefined, undefined, 100);
+      const data = await getChanges(undefined, undefined, 1000);
       setChanges(data);
     } catch (err) {
       console.error('[ChangeLogPage] Error fetching changes:', err);
