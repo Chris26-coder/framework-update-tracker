@@ -148,7 +148,7 @@ export async function getControlsForVersion(
 export async function getChanges(
   frameworkId?: string,
   changeType?: string,
-  limit = 100
+  limit = 1000
 ): Promise<ChangeRecord[]> {
   console.log('[api.getChanges] Fetching changes...', { frameworkId, changeType, limit });
   let query = supabase

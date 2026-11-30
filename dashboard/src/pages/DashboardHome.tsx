@@ -51,8 +51,8 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
     async function loadRealTimeData() {
       try {
         const results = await Promise.allSettled([
-          getChanges(undefined, undefined, 100),
-          getFetchRuns(50),
+          getChanges(undefined, undefined, 1000),
+          getFetchRuns(100),
           getFrameworkOverview(),
         ]);
 
@@ -111,18 +111,20 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
   // ── Metrics Calculated from Supabase DB ──
   const totalFrameworks = effectiveFrameworks.length || 10;
 
-  // Categories count (NIST, MITRE, OWASP, CIS, etc.)
+  // Categories count (NIST, MITRE, OWASP, CIS, ISO, Gov, GRC)
   const uniqueCategories = new Set(
     effectiveFrameworks.map((f) => {
       const s = (f.slug || '').toLowerCase();
-      if (s.startsWith('nist-')) return 'NIST';
-      if (s.startsWith('mitre-')) return 'MITRE';
-      if (s.startsWith('owasp-')) return 'OWASP';
-      if (s.startsWith('cis-')) return 'CIS';
-      return 'Others';
+      if (s.includes('nist')) return 'NIST';
+      if (s.includes('mitre')) return 'MITRE';
+      if (s.includes('owasp')) return 'OWASP';
+      if (s.includes('cis')) return 'CIS';
+      if (s.includes('iso')) return 'ISO';
+      if (/(fedramp|cmmc|disa|nerc|doe|hipaa|gdpr|eu-)/.test(s)) return 'Gov & Regulatory';
+      return 'Industry & GRC';
     })
   );
-  const categoriesCount = uniqueCategories.size || 4;
+  const categoriesCount = uniqueCategories.size || 7;
 
   const totalChanges = changes.length || effectiveFrameworks.reduce((acc, f) => acc + (f.total_changes || 0), 0) || 10;
   const addedCount = changes.filter((c) => c.change_type === 'added').length;
@@ -224,7 +226,7 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
               {totalFrameworks}
             </div>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
-              Across {categoriesCount} categories (NIST, MITRE, OWASP, CIS)
+              Across {categoriesCount} categories (NIST, MITRE, OWASP, CIS, ISO, Gov, GRC)
             </div>
           </div>
         </div>
