@@ -74,11 +74,11 @@ export const RunsPage: React.FC = () => {
       {/* Page Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: '24px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
             Pipeline Execution Runs
           </h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: '6px', fontSize: '14px' }}>
-            Complete audit log of every automated fetch and check job stored in the <code className="mono">fetch_runs</code> table.
+          <p style={{ color: 'var(--text-secondary)', marginTop: '4px', fontSize: '13px' }}>
+            Audit log of fetch and verification jobs recorded in <code className="mono">fetch_runs</code>.
           </p>
         </div>
 
@@ -125,7 +125,6 @@ export const RunsPage: React.FC = () => {
               fontSize: '13px',
               cursor: isRunningCheck ? 'not-allowed' : 'pointer',
               transition: 'all 0.15s ease',
-              boxShadow: '0 2px 8px rgba(56, 189, 248, 0.25)',
             }}
           >
             {isRunningCheck ? (

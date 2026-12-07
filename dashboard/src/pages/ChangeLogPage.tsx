@@ -119,11 +119,11 @@ export const ChangeLogPage: React.FC<ChangeLogPageProps> = ({
           <span>•</span>
           <span style={{ color: '#10B981', fontWeight: 600 }}>100% Live Database Feed</span>
         </div>
-        <h1 style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
-          Framework <span style={{ color: 'var(--accent-primary)' }}>Change Log</span>
+        <h1 style={{ fontSize: '24px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
+          Change Log
         </h1>
-        <p style={{ color: 'var(--text-secondary)', marginTop: '6px', fontSize: '14px' }}>
-          Verified control-level changes detected upstream by cryptographic SHA-256 diffing with grounded Google Gemini summaries.
+        <p style={{ color: 'var(--text-secondary)', marginTop: '4px', fontSize: '13px' }}>
+          Control-level additions, removals, and modifications detected across tracked versions.
         </p>
       </div>
 
@@ -362,7 +362,7 @@ export const ChangeLogPage: React.FC<ChangeLogPageProps> = ({
                     padding: '16px 20px',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
-                    boxShadow: isSelected ? '0 0 16px rgba(56, 189, 248, 0.1)' : 'var(--shadow-card)',
+                    boxShadow: 'none',
                     position: 'relative',
                   }}
                 >
@@ -592,21 +592,21 @@ export const ChangeLogPage: React.FC<ChangeLogPageProps> = ({
               </div>
             </div>
 
-            {/* Grounded AI Summary */}
+            {/* Change Summary */}
             <div
               style={{
-                backgroundColor: 'rgba(56, 189, 248, 0.08)',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
-                borderRadius: '10px',
-                padding: '16px',
+                backgroundColor: 'var(--bg-card-subtle)',
+                border: '1px solid var(--border-card)',
+                borderRadius: '8px',
+                padding: '14px 16px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '8px',
+                gap: '6px',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600, color: 'var(--accent-primary)' }}>
-                <Sparkles size={14} />
-                Grounded AI Summary (Google Gemini)
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)' }}>
+                <FileText size={14} color="var(--accent-primary)" />
+                Change Summary
               </div>
               <p style={{ fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.6, margin: 0 }}>
                 {selectedChange.llm_summary || 'Control text was updated in official upstream repository.'}

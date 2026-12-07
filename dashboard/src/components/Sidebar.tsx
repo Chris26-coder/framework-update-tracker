@@ -55,20 +55,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           <div
             style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '9px',
-              background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+              width: '32px',
+              height: '32px',
+              borderRadius: '8px',
+              backgroundColor: 'var(--accent-blue)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 0 16px rgba(37, 99, 235, 0.45)',
             }}
           >
-            <ShieldAlert size={20} color="#FFFFFF" />
+            <ShieldAlert size={17} color="#FFFFFF" />
           </div>
-          <div style={{ fontSize: '17px', fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text-heading)' }}>
-            Framework<span style={{ color: 'var(--accent-primary)' }}>Tracker</span>
+          <div style={{ fontSize: '15px', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--text-heading)' }}>
+            Framework<span style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>Tracker</span>
           </div>
         </div>
 
@@ -149,15 +148,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span
             style={{
-              width: '8px',
-              height: '8px',
+              width: '7px',
+              height: '7px',
               borderRadius: '50%',
               backgroundColor: '#10B981',
-              boxShadow: '0 0 10px #10B981',
               display: 'inline-block',
             }}
           />
-          <span style={{ fontSize: '13px', fontWeight: 600, color: '#10B981' }}>
+          <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)' }}>
             System Online
           </span>
         </div>

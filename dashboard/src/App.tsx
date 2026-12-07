@@ -261,13 +261,12 @@ export function App() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10B981' }} />
-            <span style={{ color: 'var(--text-primary)' }}>Framework Update Tracker • Production Ready v1.0.0</span>
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10B981' }} />
+            <span style={{ color: 'var(--text-secondary)' }}>Framework Update Tracker</span>
           </div>
           <div style={{ display: 'flex', gap: '20px' }}>
             <span>Append-Only Version History</span>
-            <span>Grounded Summaries</span>
-            <span>Supabase RLS Protected</span>
+            <span>Diff-Grounded Summaries</span>
           </div>
         </footer>
       </div>

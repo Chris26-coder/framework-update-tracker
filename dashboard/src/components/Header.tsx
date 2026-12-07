@@ -15,7 +15,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       style={{
-        height: '68px',
+        height: '56px',
         backgroundColor: 'var(--bg-header)',
         borderBottom: '1px solid var(--border-main)',
         display: 'flex',
@@ -29,9 +29,9 @@ export const Header: React.FC<HeaderProps> = ({
       }}
     >
       {/* Left indicator */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-secondary)' }}>
-        <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10B981' }} />
-        <span style={{ fontWeight: 500 }}>Live Tracker Connected</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-muted)' }}>
+        <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10B981' }} />
+        <span style={{ fontWeight: 500 }}>Live</span>
       </div>
 
       {/* Right Controls */}

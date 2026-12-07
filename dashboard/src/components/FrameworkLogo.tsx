@@ -65,18 +65,17 @@ export const FrameworkLogo: React.FC<FrameworkLogoProps> = ({ slug = '', name = 
   const style: React.CSSProperties = {
     width: `${size}px`,
     height: `${size}px`,
-    borderRadius: '50%',
+    borderRadius: '8px',
     backgroundColor: bg,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     color: '#FFFFFF',
-    fontWeight: 700,
-    fontSize: size > 32 ? '11px' : '9px',
-    letterSpacing: '0.02em',
+    fontWeight: 600,
+    fontSize: size > 32 ? '10px' : '9px',
+    letterSpacing: '0.03em',
     flexShrink: 0,
-    boxShadow: `0 0 14px ${bg}55`,
-    border: '1.5px solid rgba(255, 255, 255, 0.15)',
+    border: '1px solid rgba(255, 255, 255, 0.12)',
     userSelect: 'none',
   };
 

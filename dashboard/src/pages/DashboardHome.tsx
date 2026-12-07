@@ -156,21 +156,20 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: '1440px', margin: '0 auto' }}>
-      {/* Welcome Banner */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
+      {/* Page Header */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
-            Welcome back, <span style={{ color: 'var(--accent-primary)' }}>Chris</span>
+          <h1 style={{ fontSize: '24px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
+            Overview
           </h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: '6px', fontSize: '14px' }}>
-            Here's what's happening with your tracked security frameworks in real time.
+          <p style={{ color: 'var(--text-secondary)', marginTop: '4px', fontSize: '13px' }}>
+            Tracking upstream control changes and version history across {totalFrameworks} frameworks.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-muted)' }}>
-          <span>Last updated</span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#10B981', fontWeight: 600 }}>
-            <ArrowUpRight size={14} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-muted)' }}>
+          <span>Last synced</span>
+          <span className="tabular-nums" style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
             {displayLastUpdated}
           </span>
         </div>
@@ -191,42 +190,29 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
           style={{
             backgroundColor: 'var(--bg-card)',
             border: '1px solid var(--border-card)',
-            borderRadius: '14px',
-            padding: '20px',
+            borderRadius: '10px',
+            padding: '18px 20px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
+            gap: '10px',
             cursor: 'pointer',
-            transition: 'border-color 0.15s ease, transform 0.15s ease',
-            boxShadow: 'var(--shadow-card)',
+            transition: 'border-color 0.15s ease, background-color 0.15s ease',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '10px',
-                backgroundColor: 'rgba(37, 99, 235, 0.15)',
-                border: '1px solid rgba(37, 99, 235, 0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--accent-primary)',
-              }}
-            >
-              <FileText size={20} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
+              <FileText size={15} color="var(--text-muted)" />
+              <span>Total Frameworks</span>
             </div>
-            <ChevronRight size={16} color="var(--text-muted)" />
+            <ChevronRight size={14} color="var(--text-muted)" />
           </div>
 
           <div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Total Frameworks</div>
-            <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-heading)', marginTop: '2px' }}>
+            <div className="tabular-nums" style={{ fontSize: '28px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
               {totalFrameworks}
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
-              Across {categoriesCount} categories (NIST, MITRE, OWASP, CIS, ISO, Gov, GRC)
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
+              {categoriesCount} categories (NIST, MITRE, OWASP, CIS, ISO, Gov, GRC)
             </div>
           </div>
         </div>
@@ -238,42 +224,29 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
           style={{
             backgroundColor: 'var(--bg-card)',
             border: '1px solid var(--border-card)',
-            borderRadius: '14px',
-            padding: '20px',
+            borderRadius: '10px',
+            padding: '18px 20px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
+            gap: '10px',
             cursor: 'pointer',
-            transition: 'border-color 0.15s ease, transform 0.15s ease',
-            boxShadow: 'var(--shadow-card)',
+            transition: 'border-color 0.15s ease, background-color 0.15s ease',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '10px',
-                backgroundColor: 'rgba(16, 185, 129, 0.15)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#10B981',
-              }}
-            >
-              <RefreshCw size={20} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
+              <RefreshCw size={15} color="var(--text-muted)" />
+              <span>Frameworks Updated</span>
             </div>
-            <ChevronRight size={16} color="var(--text-muted)" />
+            <ChevronRight size={14} color="var(--text-muted)" />
           </div>
 
           <div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Frameworks Updated</div>
-            <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-heading)', marginTop: '2px' }}>
+            <div className="tabular-nums" style={{ fontSize: '28px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
               {frameworksUpdated}
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
-              {totalChanges} updates detected in DB
+            <div className="tabular-nums" style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
+              {totalChanges} control updates logged
             </div>
           </div>
         </div>
@@ -285,42 +258,29 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
           style={{
             backgroundColor: 'var(--bg-card)',
             border: '1px solid var(--border-card)',
-            borderRadius: '14px',
-            padding: '20px',
+            borderRadius: '10px',
+            padding: '18px 20px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
+            gap: '10px',
             cursor: 'pointer',
-            transition: 'border-color 0.15s ease, transform 0.15s ease',
-            boxShadow: 'var(--shadow-card)',
+            transition: 'border-color 0.15s ease, background-color 0.15s ease',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '10px',
-                backgroundColor: 'rgba(168, 85, 247, 0.15)',
-                border: '1px solid rgba(168, 85, 247, 0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#A855F7',
-              }}
-            >
-              <Code size={20} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
+              <Code size={15} color="var(--text-muted)" />
+              <span>Total Changes</span>
             </div>
-            <ChevronRight size={16} color="var(--text-muted)" />
+            <ChevronRight size={14} color="var(--text-muted)" />
           </div>
 
           <div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Total Changes</div>
-            <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-heading)', marginTop: '2px' }}>
+            <div className="tabular-nums" style={{ fontSize: '28px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
               {totalChanges}
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
-              {addedCount} Added • {removedCount} Removed • {modifiedCount} Modified
+            <div className="tabular-nums" style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
+              {addedCount} added · {removedCount} removed · {modifiedCount} modified
             </div>
           </div>
         </div>
@@ -332,42 +292,29 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
           style={{
             backgroundColor: 'var(--bg-card)',
             border: '1px solid var(--border-card)',
-            borderRadius: '14px',
-            padding: '20px',
+            borderRadius: '10px',
+            padding: '18px 20px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
+            gap: '10px',
             cursor: 'pointer',
-            transition: 'border-color 0.15s ease, transform 0.15s ease',
-            boxShadow: 'var(--shadow-card)',
+            transition: 'border-color 0.15s ease, background-color 0.15s ease',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '10px',
-                backgroundColor: 'rgba(6, 182, 212, 0.15)',
-                border: '1px solid rgba(6, 182, 212, 0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#06B6D4',
-              }}
-            >
-              <Clock size={20} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
+              <Clock size={15} color="var(--text-muted)" />
+              <span>Last Check</span>
             </div>
-            <ChevronRight size={16} color="var(--text-muted)" />
+            <ChevronRight size={14} color="var(--text-muted)" />
           </div>
 
           <div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Last Check</div>
-            <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-heading)', marginTop: '2px' }}>
+            <div className="tabular-nums" style={{ fontSize: '28px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
               {lastCheckedText}
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
-              {lastCheckedFramework} • {lastCheckedStatus}
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {lastCheckedFramework} · {lastCheckedStatus}
             </div>
           </div>
         </div>

@@ -40,35 +40,36 @@ export const CategoryDonutChart: React.FC<CategoryDonutChartProps> = ({
   const { categories, calculatedTotal } = useMemo(() => {
     const stats: Record<string, { name: string; count: number; color: string }> = {
       nist: { name: 'NIST', count: 0, color: '#3B82F6' },
-      mitre: { name: 'MITRE', count: 0, color: '#A855F7' },
-      owasp: { name: 'OWASP', count: 0, color: '#14B8A6' },
-      cis: { name: 'CIS', count: 0, color: '#F59E0B' },
-      others: { name: 'Others', count: 0, color: '#64748B' },
+      mitre: { name: 'MITRE', count: 0, color: '#EF4444' },
+      owasp: { name: 'OWASP', count: 0, color: '#6366F1' },
+      cis: { name: 'CIS', count: 0, color: '#0EA5E9' },
+      iso: { name: 'ISO', count: 0, color: '#14B8A6' },
+      gov: { name: 'Gov & Reg', count: 0, color: '#F59E0B' },
+      grc: { name: 'Industry & GRC', count: 0, color: '#8B5CF6' },
+    };
+
+    const classifySlug = (slug: string): keyof typeof stats => {
+      const s = (slug || '').toLowerCase();
+      if (s.includes('nist')) return 'nist';
+      if (s.includes('mitre')) return 'mitre';
+      if (s.includes('owasp')) return 'owasp';
+      if (s.includes('cis')) return 'cis';
+      if (s.includes('iso')) return 'iso';
+      if (/(fedramp|cmmc|disa|nerc|doe|hipaa|gdpr|eu-)/.test(s)) return 'gov';
+      return 'grc';
     };
 
     if (effectiveChanges.length > 0) {
       for (const c of effectiveChanges) {
-        const slug = (c.framework_slug || '').toLowerCase();
-        if (slug.startsWith('nist-')) stats.nist.count += 1;
-        else if (slug.startsWith('mitre-')) stats.mitre.count += 1;
-        else if (slug.startsWith('owasp-')) stats.owasp.count += 1;
-        else if (slug.startsWith('cis-')) stats.cis.count += 1;
-        else stats.others.count += 1;
+        stats[classifySlug(c.framework_slug || '')].count += 1;
       }
     } else if (frameworks.length > 0) {
       for (const f of frameworks) {
-        const slug = (f.slug || '').toLowerCase();
         const weight = f.total_changes || 0;
         if (weight > 0) {
-          if (slug.startsWith('nist-')) stats.nist.count += weight;
-          else if (slug.startsWith('mitre-')) stats.mitre.count += weight;
-          else if (slug.startsWith('owasp-')) stats.owasp.count += weight;
-          else if (slug.startsWith('cis-')) stats.cis.count += weight;
-          else stats.others.count += weight;
+          stats[classifySlug(f.slug || '')].count += weight;
         }
       }
-    } else {
-      stats.nist.count = 10;
     }
 
     const total = Object.values(stats).reduce((acc, cat) => acc + cat.count, 0) || 1;
@@ -105,14 +106,13 @@ export const CategoryDonutChart: React.FC<CategoryDonutChartProps> = ({
       style={{
         backgroundColor: 'var(--bg-card)',
         border: '1px solid var(--border-card)',
-        borderRadius: '14px',
-        padding: '20px 24px',
+        borderRadius: '10px',
+        padding: '20px 22px',
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
         height: '100%',
-        boxShadow: 'var(--shadow-card)',
-        transition: 'all 0.2s ease',
+        transition: 'border-color 0.15s ease',
       }}
     >
       {/* Header */}
@@ -143,12 +143,6 @@ export const CategoryDonutChart: React.FC<CategoryDonutChartProps> = ({
         {/* SVG Interactive Donut */}
         <div style={{ position: 'relative', width: `${size}px`, height: `${size}px`, flexShrink: 0, margin: '0 auto' }}>
           <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-            <defs>
-              <filter id="donut-hover-glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="0" stdDeviation="3" floodColor="#38BDF8" floodOpacity="0.4" />
-              </filter>
-            </defs>
-
             {categories.map((cat, i) => {
               const dashLength = (cat.percent / 100) * circumference;
               const dashSpace = circumference - dashLength;
@@ -176,7 +170,6 @@ export const CategoryDonutChart: React.FC<CategoryDonutChartProps> = ({
                     cursor: 'pointer',
                     opacity: hoveredIdx !== null && hoveredIdx !== i ? 0.6 : 1,
                   }}
-                  filter={isHovered ? 'url(#donut-hover-glow)' : undefined}
                   onMouseEnter={() => setHoveredIdx(i)}
                   onMouseLeave={() => setHoveredIdx(null)}
                   onClick={() => handleCategoryClick(cat.slug)}

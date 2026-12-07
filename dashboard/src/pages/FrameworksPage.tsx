@@ -87,15 +87,11 @@ export const FrameworksPage: React.FC<FrameworksPageProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: '1440px', margin: '0 auto' }}>
       {/* Top Banner */}
       <div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 12px', borderRadius: '9999px', backgroundColor: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '12px', fontWeight: 600, color: '#10B981', marginBottom: '10px' }}>
-          <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10B981' }} />
-          Automated • Real-time Monitoring • Canonical Sources
-        </div>
-        <h1 style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontSize: '24px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
           Security Frameworks
         </h1>
-        <p style={{ color: 'var(--text-secondary)', marginTop: '6px', fontSize: '14px', maxWidth: '820px' }}>
-          Track and monitor updates across NIST, MITRE, OWASP, CIS, and ISO standards with cryptographic hash verification and control-level diffing.
+        <p style={{ color: 'var(--text-secondary)', marginTop: '4px', fontSize: '13px', maxWidth: '820px' }}>
+          Monitored standards across NIST, MITRE, OWASP, CIS, ISO, Government, and GRC registries.
         </p>
       </div>
 

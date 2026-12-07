@@ -179,14 +179,13 @@ export const TrendChart: React.FC<TrendChartProps> = ({
       style={{
         backgroundColor: 'var(--bg-card)',
         border: '1px solid var(--border-card)',
-        borderRadius: '14px',
-        padding: '20px 24px',
+        borderRadius: '10px',
+        padding: '20px 22px',
         display: 'flex',
         flexDirection: 'column',
         gap: '14px',
         height: '100%',
-        boxShadow: 'var(--shadow-card)',
-        transition: 'all 0.2s ease',
+        transition: 'border-color 0.15s ease',
       }}
     >
       {/* Header */}
@@ -249,12 +248,9 @@ export const TrendChart: React.FC<TrendChartProps> = ({
         >
           <defs>
             <linearGradient id={`trendGradient-${activePeriod}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.38" />
-              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.0" />
             </linearGradient>
-            <filter id="glow-trend" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor="#38BDF8" floodOpacity="0.5" />
-            </filter>
           </defs>
 
           {/* Grid lines (horizontal) */}
@@ -293,9 +289,8 @@ export const TrendChart: React.FC<TrendChartProps> = ({
             d={linePath}
             fill="none"
             stroke="var(--accent-primary)"
-            strokeWidth="2.5"
+            strokeWidth="2"
             strokeLinecap="round"
-            filter="url(#glow-trend)"
           />
 
           {/* Data Points */}
