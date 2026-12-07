@@ -132,37 +132,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </nav>
       </div>
-
-      {/* Bottom Status Card */}
-      <div
-        style={{
-          backgroundColor: 'var(--bg-card-subtle)',
-          border: '1px solid var(--border-card)',
-          borderRadius: '12px',
-          padding: '14px 16px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '4px',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span
-            style={{
-              width: '7px',
-              height: '7px',
-              borderRadius: '50%',
-              backgroundColor: '#10B981',
-              display: 'inline-block',
-            }}
-          />
-          <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)' }}>
-            System Online
-          </span>
-        </div>
-        <div style={{ fontSize: '11px', color: 'var(--text-muted)', paddingLeft: '16px' }}>
-          Last checked: {lastCheckedText}
-        </div>
-      </div>
     </aside>
   );
 };

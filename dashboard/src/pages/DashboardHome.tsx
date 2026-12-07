@@ -201,7 +201,9 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
-              <FileText size={15} color="var(--text-muted)" />
+              <span style={{ width: '26px', height: '26px', borderRadius: '6px', backgroundColor: 'var(--bg-card-subtle)', border: '1px solid var(--border-card)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                <FileText size={14} color="var(--accent-primary)" />
+              </span>
               <span>Total Frameworks</span>
             </div>
             <ChevronRight size={14} color="var(--text-muted)" />
@@ -211,8 +213,8 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
             <div className="tabular-nums" style={{ fontSize: '28px', fontWeight: 600, color: 'var(--text-heading)', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
               {totalFrameworks}
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
-              {categoriesCount} categories (NIST, MITRE, OWASP, CIS, ISO, Gov, GRC)
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              Across {categoriesCount} framework categories
             </div>
           </div>
         </div>
@@ -235,7 +237,9 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
-              <RefreshCw size={15} color="var(--text-muted)" />
+              <span style={{ width: '26px', height: '26px', borderRadius: '6px', backgroundColor: 'var(--bg-card-subtle)', border: '1px solid var(--border-card)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                <RefreshCw size={14} color="#10B981" />
+              </span>
               <span>Frameworks Updated</span>
             </div>
             <ChevronRight size={14} color="var(--text-muted)" />
@@ -269,7 +273,9 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
-              <Code size={15} color="var(--text-muted)" />
+              <span style={{ width: '26px', height: '26px', borderRadius: '6px', backgroundColor: 'var(--bg-card-subtle)', border: '1px solid var(--border-card)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Code size={14} color="#8B5CF6" />
+              </span>
               <span>Total Changes</span>
             </div>
             <ChevronRight size={14} color="var(--text-muted)" />
@@ -303,7 +309,9 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
-              <Clock size={15} color="var(--text-muted)" />
+              <span style={{ width: '26px', height: '26px', borderRadius: '6px', backgroundColor: 'var(--bg-card-subtle)', border: '1px solid var(--border-card)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Clock size={14} color="#F59E0B" />
+              </span>
               <span>Last Check</span>
             </div>
             <ChevronRight size={14} color="var(--text-muted)" />
@@ -367,7 +375,7 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#38BDF8',
+                color: 'var(--accent-primary)',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -493,7 +501,7 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#38BDF8',
+                color: 'var(--accent-primary)',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',

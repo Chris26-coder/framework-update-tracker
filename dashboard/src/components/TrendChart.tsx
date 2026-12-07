@@ -137,6 +137,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({
 
   const currentConfig = periodData[activePeriod];
   const data = currentConfig.points;
+  const periodTotal = data.reduce((sum, pt) => sum + pt.value, 0);
 
   const width = 500;
   const height = 180;
@@ -193,7 +194,21 @@ export const TrendChart: React.FC<TrendChartProps> = ({
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px', fontWeight: 600, color: 'var(--text-heading)' }}>
             <TrendingUp size={17} color="var(--accent-primary)" />
-            Framework Updates Trend
+            <span>Framework Updates Trend</span>
+            <span
+              className="tabular-nums"
+              style={{
+                fontSize: '11px',
+                fontWeight: 500,
+                color: 'var(--text-secondary)',
+                backgroundColor: 'var(--bg-card-subtle)',
+                border: '1px solid var(--border-card)',
+                padding: '2px 8px',
+                borderRadius: '6px',
+              }}
+            >
+              {periodTotal} updates
+            </span>
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
             {currentConfig.subtitle}

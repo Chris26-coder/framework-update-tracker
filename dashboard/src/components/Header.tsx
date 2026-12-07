@@ -6,11 +6,13 @@ interface HeaderProps {
   onSearchChange?: (q: string) => void;
   isDark: boolean;
   onToggleTheme: () => void;
+  pageTitle?: string;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   isDark,
   onToggleTheme,
+  pageTitle = 'Overview',
 }) => {
   return (
     <header
@@ -28,10 +30,11 @@ export const Header: React.FC<HeaderProps> = ({
         transition: 'background-color 0.2s ease, border-color 0.2s ease',
       }}
     >
-      {/* Left indicator */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-muted)' }}>
-        <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10B981' }} />
-        <span style={{ fontWeight: 500 }}>Live</span>
+      {/* Breadcrumb */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-muted)' }}>
+        <span>Workspace</span>
+        <span style={{ opacity: 0.4 }}>/</span>
+        <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{pageTitle}</span>
       </div>
 
       {/* Right Controls */}

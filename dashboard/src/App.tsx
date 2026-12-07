@@ -149,6 +149,15 @@ export function App() {
 
   const selectedFramework = frameworks.find(f => f.slug === selectedFrameworkSlug);
 
+  const tabLabels: Record<ActiveTab, string> = {
+    dashboard: 'Overview',
+    frameworks: 'Security Frameworks',
+    changelog: 'Change Log',
+    runs: 'Pipeline Runs',
+    settings: 'Settings',
+    detail: selectedFramework?.name || 'Framework Details',
+  };
+
   return (
     <div
       className="app-root"
@@ -183,6 +192,7 @@ export function App() {
         <Header
           isDark={isDark}
           onToggleTheme={toggleTheme}
+          pageTitle={tabLabels[currentTab]}
         />
 
         {/* Tab Content Views */}

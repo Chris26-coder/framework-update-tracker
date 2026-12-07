@@ -232,6 +232,7 @@ export const CategoryDonutChart: React.FC<CategoryDonutChartProps> = ({
                   padding: '5px 8px',
                   borderRadius: '6px',
                   cursor: 'pointer',
+                  opacity: hoveredIdx !== null && hoveredIdx !== idx ? 0.5 : cat.count === 0 ? 0.55 : 1,
                   backgroundColor: isHovered || isSelected ? 'var(--bg-active)' : 'transparent',
                   border: isSelected ? `1px solid ${cat.color}` : '1px solid transparent',
                   transition: 'all 0.15s ease',
