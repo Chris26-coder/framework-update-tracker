@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, Layers, FileText, Settings, ShieldAlert, History } from 'lucide-react';
+import { LayoutDashboard, Layers, FileText, Settings, History } from 'lucide-react';
 
 export type NavigationTab = 'dashboard' | 'frameworks' | 'changelog' | 'runs' | 'settings';
 
@@ -53,19 +53,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             paddingLeft: '8px',
           }}
         >
-          <div
+          <img
+            src="/logo.png"
+            alt="FrameworkTracker Logo"
             style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: '8px',
-              backgroundColor: 'var(--accent-blue)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              width: '34px',
+              height: '34px',
+              objectFit: 'contain',
+              flexShrink: 0,
             }}
-          >
-            <ShieldAlert size={17} color="#FFFFFF" />
-          </div>
+          />
           <div style={{ fontSize: '15px', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--text-heading)' }}>
             Framework<span style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>Tracker</span>
           </div>
